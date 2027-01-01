@@ -21,6 +21,7 @@ Appli de généalogie et recherche d'actes. Lis `README.md` pour l'installation,
 ## Règles de conduite
 
 - Ne contourne jamais un contrôle anti-robot, un accès refusé ou une page payante. Demande à l'utilisateur de le passer lui-même.
+- Le mot de passe du site, c'est l'utilisateur qui le tape, dans son terminal (`vercel env add SITE_PASSWORD production`).
 - Ne saisis jamais un mot de passe ni un numéro de pièce d'identité.
 - N'envoie aucun mail, formulaire ou paiement sans un accord explicite, pour chaque envoi. Montre le texte avant.
 - Ne publie pas une image d'archives sans avoir lu les conditions du site (`docs/sites.md`).
@@ -30,5 +31,5 @@ Appli de généalogie et recherche d'actes. Lis `README.md` pour l'installation,
 
 - `donnees/` et `public/archive/` ne vont **jamais** dans git. Dans le code, les tests et les commits, n'emploie que la famille inventée d'`exemple/`.
 - Après une modification des données : `npm run import`. Après une modification du code : `npm test` et `npm run build`.
-- Ne commite et ne publie que si l'utilisateur le demande. Avant une mise en ligne : `npm run carnet -- verifier`.
+- Ne commite et ne publie que si l'utilisateur le demande. Mise en ligne : `npm run publier` (guide : `docs/vercel.md`), jamais en reliant GitHub à Vercel : les données n'y sont pas.
 - Toute nouvelle commune doit être placée : `npm run lieux`, ou à la main dans `lieux.json`.

@@ -51,9 +51,11 @@ Refaites `npm run import` après chaque modification. Pensez à **sauvegarder `d
 - [docs/modele-journal.md](docs/modele-journal.md) : le journal de recherche, copié dans `donnees/journal.md`.
 - [CLAUDE.md](CLAUDE.md) : les mêmes règles pour un assistant IA (Claude Code ou un autre), si vous voulez vous faire aider.
 
-## Mettre en ligne, derrière un mot de passe
+## Mettre en ligne sur Vercel (conseillé)
 
-L'appli est prévue pour [Vercel](https://vercel.com). La compilation se fait **chez vous**, puisque vos données ne sont pas dans git.
+[Vercel](https://vercel.com) héberge le site, avec un mot de passe pour la famille. L'offre gratuite suffit pour un usage familial. C'est ce que nous conseillons : l'appli est faite pour, et vos proches n'ont qu'une adresse à ouvrir.
+
+Le guide pas à pas est dans **[docs/vercel.md](docs/vercel.md)**. En résumé :
 
 ```bash
 npm install -g vercel
@@ -63,35 +65,21 @@ npm install -g vercel
 vercel link
 ```
 
-Choisissez le mot de passe de la famille. Tant qu'il n'y en a pas, le site reste fermé :
-
 ```bash
 vercel env add SITE_PASSWORD production
 ```
 
-Puis publiez :
-
 ```bash
-npm run import && vercel build --prod && vercel deploy --prebuilt --prod
+npm run publier
 ```
 
-Un mot de passe changé ne compte qu'à la publication suivante. La variable facultative `AUTH_SECRET` déconnecte tout le monde quand on la change.
+La dernière commande est la seule à refaire ensuite, à chaque changement. Pour voir le résultat avant de saisir votre famille : `npm run publier -- --exemple`.
+
+Vous préférez ne rien mettre en ligne ? `npm run dev` suffit : tout reste sur votre ordinateur.
 
 ### Le carnet des proches (facultatif)
 
-Notes, photos et comptes demandent un stockage. Dans Vercel, onglet *Storage*, créez un **Blob privé** et reliez-le au projet. Puis :
-
-```bash
-vercel env pull .vercel/.env.carnet --environment=development
-```
-
-Écrivez l'adresse du site dans `donnees/arbre.json` (`"site": "https://…"`), publiez de nouveau, et demandez votre lien :
-
-```bash
-npm run carnet -- inviter
-```
-
-Ce lien ouvre le compte de la personne n° 1, celle qui tient l'arbre. Il sert une fois, pendant 14 jours : gardez-le pour vous. Elle invite ensuite les autres depuis son menu, et elle seule ajoute des fiches directement sur l'arbre, par le « + » au survol d'une carte.
+Notes, photos et comptes demandent un stockage privé, à créer une fois : voir [docs/vercel.md](docs/vercel.md#6-le-carnet-des-proches-facultatif).
 
 | Commande | Effet |
 |---|---|
@@ -101,7 +89,7 @@ Ce lien ouvre le compte de la personne n° 1, celle qui tient l'arbre. Il sert u
 | `npm run carnet -- publier <id>` / `refuser <id>` | photo acceptée, ou effacée |
 | `npm run carnet -- verifier` | échoue s'il reste quelque chose à lire |
 
-Avant chaque mise en ligne, lancez `npm run carnet -- verifier`. Une publication ne touche jamais au carnet, qui vit à part du code.
+`npm run publier` s'arrête s'il reste quelque chose à lire. Une publication ne touche jamais au carnet, qui vit à part du code.
 
 ## Vie privée
 
