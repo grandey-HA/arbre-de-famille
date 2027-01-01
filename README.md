@@ -124,3 +124,7 @@ React 19, Vite, Tailwind v4, TypeScript. `npm test` lance les tests, `npm run bu
 | `exemple/` | la famille inventée, qui sert aussi aux tests |
 
 Le fond de carte vient de [Natural Earth](https://www.naturalearthdata.com) (domaine public), par `world-atlas`. `node scripts/build-map.mjs` le régénère.
+
+## Licence
+
+[MIT](LICENSE) : vous pouvez utiliser, modifier et partager ce dépôt, en gardant la mention de l'auteur. Il est fourni sans garantie.
