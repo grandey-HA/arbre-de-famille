@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --paper: oklch(96.6% 0.014 82);
+  --paper-2: oklch(94% 0.018 80);
+  --surface: oklch(99.3% 0.006 85);
+  --ink: oklch(23% 0.03 255);
+  --ink-2: oklch(42% 0.025 255);
+  --muted: oklch(56% 0.02 255);
+  --line: oklch(86% 0.016 80);
+  --line-2: oklch(78% 0.02 80);
+  --wire: oklch(62% 0.03 200);
+  --pat: oklch(50% 0.085 195);
+  --pat-soft: oklch(92% 0.035 195);
+  --mat: oklch(56% 0.135 38);
+  --mat-soft: oklch(93% 0.035 45);
+  --conj: oklch(50% 0.12 325);
+  --conj-soft: oklch(93% 0.03 325);
+  --core: oklch(64% 0.12 78);
+  --core-soft: oklch(93.5% 0.05 85);
+  --other: oklch(55% 0.025 270);
+  --other-soft: oklch(93% 0.012 270);
+  --gold: oklch(60% 0.11 75);
+  --wine: oklch(48% 0.13 15);
+  --shadow: 0 1px 2px oklch(30% 0.03 60 / 0.08), 0 8px 24px -8px oklch(30% 0.04 60 / 0.18);
+  --shadow-lg: 0 2px 6px oklch(30% 0.03 60 / 0.08), 0 30px 60px -20px oklch(25% 0.04 60 / 0.35);
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --paper: oklch(17% 0.014 255);
+  --paper-2: oklch(20.5% 0.016 255);
+  --surface: oklch(23% 0.018 255);
+  --ink: oklch(94% 0.012 85);
+  --ink-2: oklch(82% 0.015 85);
+  --muted: oklch(68% 0.015 255);
+  --line: oklch(31% 0.018 255);
+  --line-2: oklch(40% 0.02 255);
+  --wire: oklch(55% 0.03 200);
+  --pat: oklch(74% 0.09 190);
+  --pat-soft: oklch(30% 0.045 200);
+  --mat: oklch(74% 0.12 42);
+  --mat-soft: oklch(31% 0.05 40);
+  --conj: oklch(77% 0.1 325);
+  --conj-soft: oklch(31% 0.05 325);
+  --core: oklch(82% 0.12 82);
+  --core-soft: oklch(32% 0.05 80);
+  --other: oklch(72% 0.03 270);
+  --other-soft: oklch(29% 0.02 270);
+  --gold: oklch(80% 0.11 80);
+  --wine: oklch(72% 0.12 15);
+  --shadow: 0 1px 2px oklch(0% 0 0 / 0.3), 0 10px 28px -10px oklch(0% 0 0 / 0.6);
+  --shadow-lg: 0 2px 6px oklch(0% 0 0 / 0.3), 0 30px 70px -20px oklch(0% 0 0 / 0.75);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-pat: var(--pat);
+  --color-pat-soft: var(--pat-soft);
+  --color-mat: var(--mat);
+  --color-mat-soft: var(--mat-soft);
+  --color-conj: var(--conj);
+  --color-conj-soft: var(--conj-soft);
+  --color-core: var(--core);
+  --color-core-soft: var(--core-soft);
+  --color-other: var(--other);
+  --color-other-soft: var(--other-soft);
+  --color-gold: var(--gold);
+  --color-wine: var(--wine);
+  --shadow-card: var(--shadow);
+  --shadow-float: var(--shadow-lg);
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+::selection { background: color-mix(in oklch, var(--core) 35%, transparent); }
+
+/* Carte des naissances */
+.land { fill: var(--surface); stroke: var(--line-2); stroke-width: 1.2; }
+.land-far { fill: color-mix(in oklch, var(--paper-2) 75%, var(--line)); stroke: var(--paper); stroke-width: 1; }
+.map-label { text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 6px var(--surface); }
+.arc { stroke-dasharray: 1; animation: arc-draw .9s cubic-bezier(.4, 0, .2, 1) both; }
+.arc-gap { stroke-dasharray: 2 6; animation: arc-fade .9s ease both; }
+/* Voyage : un lieu grossit quand la famille s'y rassemble. */
+.voyage-dot { transition: width .4s ease, height .4s ease; animation: arc-fade .4s ease both; }
+@keyframes arc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Grain de papier très léger */
+.grain::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme=dark] .grain::before { mix-blend-mode: screen; opacity: .25; }
+
+/* Fond de l'arbre : trame de points qui suit la vue */
+.canvas {
+  background-color: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--ink) 14%, transparent) 1px, transparent 1.4px);
+  background-size: var(--gs, 28px) var(--gs, 28px);
+  background-position: var(--tx, 0) var(--ty, 0);
+  touch-action: none;
+  cursor: grab;
+}
+.canvas[data-dragging] { cursor: grabbing; }
+.canvas[data-dragging] .person { pointer-events: none; }
+
+.font-display { font-optical-sizing: auto; }
+.tabular { font-variant-numeric: tabular-nums; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.branch-core { --b: var(--core); --bs: var(--core-soft); }
+.branch-pat { --b: var(--pat); --bs: var(--pat-soft); }
+.branch-mat { --b: var(--mat); --bs: var(--mat-soft); }
+.branch-conj { --b: var(--conj); --bs: var(--conj-soft); }
+.branch-other { --b: var(--other); --bs: var(--other-soft); }
+
+.person { transition: opacity .35s ease, transform .2s ease, box-shadow .2s ease, visibility .35s; -webkit-touch-callout: none; }
+.person:hover { transform: translateY(-2px); }
+.person[data-dim] { opacity: .22; }
+.person[data-hidden] { opacity: 0; visibility: hidden; }
+.fold { transform: translateX(-50%); }
+/* Les « + » gardent une taille lisible quand l'arbre est dézoomé. */
+.adder { transform: translate(-50%, -50%) scale(clamp(.8, calc(1 / var(--k, 1)), 2.4)); transition: background-color .15s ease; animation: adder .16s ease-out; }
+@keyframes adder { from { opacity: 0; } }
+.wire { transition: opacity .35s ease, stroke .35s ease; }
+.wire[data-dim] { opacity: .12; }
+.wire[data-lit] { stroke: var(--gold); stroke-width: 2.6; }
+
+/* Éventail : la teinte s'éclaircit vers les anciennes générations ; pères et mères se distinguent d'un ton. */
+.sector { transition: opacity .25s ease; outline: none; cursor: pointer; }
+.sector[data-dim] { opacity: .3; }
+.sector-shape { fill: color-mix(in oklab, var(--b) var(--tone, 30%), var(--surface)); stroke: var(--paper); stroke-width: 2.5; stroke-linejoin: round; transition: fill .2s ease; }
+.sector:hover .sector-shape, .sector[data-lit] .sector-shape { fill: color-mix(in oklab, var(--b) calc(var(--tone, 30%) + 16%), var(--surface)); }
+.sector:focus-visible .sector-shape { stroke: var(--core); stroke-width: 4; }
+.sector-gap .sector-shape { fill: transparent; stroke: var(--line-2); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.sector-gap:hover .sector-shape { fill: color-mix(in oklab, var(--gold) 14%, transparent); stroke: var(--gold); }
+.sector text { pointer-events: none; }
+
+.sheet-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.viewer { touch-action: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Portraits : au survol, l'image s'approche et une lumière glisse dessus. Le visage, lui, ne bouge pas. */
+.portrait { position: absolute; inset: 0; overflow: hidden; border-radius: 999px; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+.portrait::after {
+  content: ""; position: absolute; inset: -20%; pointer-events: none; transform: translateX(-90%);
+  background: linear-gradient(105deg, transparent 38%, oklch(98% 0.04 85 / 0.5) 50%, transparent 62%);
+}
+.tilt { perspective: 500px; }
+.tilt > span { transition: transform 300ms ease-out; transform: rotateY(calc(var(--tx, 0) * 22deg)) rotateX(calc(var(--ty, 0) * -22deg)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(button, a):hover .portrait img { transform: scale(1.09); }
+  :is(button, a):hover .portrait::after { transform: translateX(90%); transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .portrait img, .tilt > span { transition: none; transform: none; } }
+
+.fan-center { animation: arc-fade .35s ease .4s both; }

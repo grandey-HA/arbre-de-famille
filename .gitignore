@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.tsbuildinfo
+.DS_Store
+
+# Vos données et vos scans : jamais dans git.
+/donnees/
+/public/archive/
+# Carnet d'essai de `npm run dev`
+/.carnet-local/
+# Copie du carnet faite à partir de la famille d'exemple
+/exemple/carnet*/
